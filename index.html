@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบช่วยจำตารางนัดหมายและตรวจสอบยาชุมชน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <nav class="bg-teal-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                🏥 ผู้ช่วยชุมชน Node
+            </h1>
+            <span class="text-sm bg-teal-700 px-3 py-1 rounded-full" id="currentDate"></span>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b pb-2">
+                📅 บันทึกตารางนัดหมายผู้ป่วย
+            </h2>
+            
+            <form id="appointmentForm" class="space-y-3 mb-6">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1">ชื่อ-นามสกุลผู้ป่วย</label>
+                        <input type="text" id="aptPatientName" required class="w-full p-2 border rounded-lg text-sm focus:outline-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1">สถานที่นัดหมาย</label>
+                        <input type="text" id="aptLocation" required class="w-full p-2 border rounded-lg text-sm focus:outline-teal-500" placeholder="เช่น รพ.สต. / บ้านผู้ป่วย">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1">วันที่นัดหมาย</label>
+                        <input type="date" id="aptDate" required class="w-full p-2 border rounded-lg text-sm focus:outline-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1">เวลานัดหมาย</label>
+                        <input type="time" id="aptTime" required class="w-full p-2 border rounded-lg text-sm focus:outline-teal-500">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 rounded-lg text-sm transition shadow-sm">
+                    + เพิ่มรายการนัดหมาย
+                </button>
+            </form>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700">
+                            <th class="p-2 rounded-l-lg">วันที่/เวลา</th>
+                            <th class="p-2">ชื่อผู้ป่วย</th>
+                            <th class="p-2">สถานที่</th>
+                            <th class="p-2 rounded-r-lg text-center">จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentList" class="divide-y">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b pb-2">
+                💊 ตรวจสอบรายการยารายเดือน
+            </h2>
+            
+            <form id="medicineForm" class="space-y-3 mb-6">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1">ชื่อผู้ป่วย</label>
+                        <input type="text" id="medPatientName" required class="w-full p-2 border rounded-lg text-sm focus:outline-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1">ชื่อยา / จำนวน</label>
+                        <input type="text" id="medName" required class="w-full p-2 border rounded-lg text-sm focus:outline-teal-500" placeholder="เช่น ยาความดัน 30 เม็ด">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg text-sm transition shadow-sm">
+                    + เพิ่มรายการตรวจสอบยา
+                </button>
+            </form>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700">
+                            <th class="p-2 rounded-l-lg">ชื่อผู้ป่วย</th>
+                            <th class="p-2">รายการยา</th>
+                            <th class="p-2 text-center">สถานะการรับยา</th>
+                            <th class="p-2 rounded-r-lg text-center">จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicineList" class="divide-y">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
